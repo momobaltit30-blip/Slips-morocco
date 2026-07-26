@@ -7,7 +7,680 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+
+<style>
+/* ============================================================
+   SLIPS MOROCCO — A Public Lab Notebook
+   
+   Design System: Fraunces + IBM Plex
+   Color Palette: Minimal, industrial-focused
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #fafafa;
+  --color-fg: #1a1a1a;
+  --color-border: #e0e0e0;
+  --color-accent: #d4a574;
+  --color-accent-light: #ede6df;
+  --color-success: #2d8659;
+  --color-progress: #c97000;
+  --color-pending: #999;
+  --font-serif: 'Fraunces', serif;
+  --font-sans: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-fg);
+  background: var(--color-bg);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* NAV */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(250, 250, 250, 0.95);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(10px);
+  padding: 16px 0;
+}
+
+.nav .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  color: var(--color-fg);
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.navlinks {
+  display: flex;
+  gap: 32px;
+  flex: 1;
+}
+
+.navlinks a {
+  text-decoration: none;
+  color: var(--color-fg);
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+  opacity: 0.7;
+}
+
+.navlinks a:hover {
+  opacity: 1;
+  color: var(--color-accent);
+}
+
+.nav-cta {
+  padding: 10px 18px;
+  background: var(--color-fg);
+  color: var(--color-bg);
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: background 0.2s;
+}
+
+.nav-cta:hover {
+  background: var(--color-accent);
+  color: var(--color-fg);
+}
+
+/* HERO */
+.hero {
+  padding: 80px 0;
+}
+
+.hero .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-pending);
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: 52px;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.lede {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #555;
+  margin-bottom: 32px;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 14px 28px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent);
+  color: var(--color-fg);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-fg);
+  border: 1px solid var(--color-fg);
+}
+
+.btn-ghost:hover {
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+/* VISUALIZATION */
+.rig {
+  position: relative;
+  height: 360px;
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.caption {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: #999;
+  font-family: var(--font-mono);
+}
+
+.plane {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 8px;
+  background: linear-gradient(90deg, transparent 0%, #ccc 20%, #ccc 80%, transparent 100%);
+  border-radius: 4px;
+}
+
+.trail {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 20px;
+  background: var(--color-accent);
+  opacity: 0.4;
+}
+
+.bead {
+  position: absolute;
+  bottom: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #333;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-30px); }
+}
+
+.readout {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.8;
+  color: #666;
+}
+
+/* STATS */
+.stats {
+  background: var(--color-fg);
+  color: var(--color-bg);
+  padding: 60px 0;
+}
+
+.stats .wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+  text-align: center;
+}
+
+.stat .num {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.stat .lbl {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* ENTRIES */
+main {
+  padding: 100px 0;
+}
+
+.entry {
+  border-bottom: 1px solid var(--color-border);
+  padding: 80px 0;
+}
+
+.entry .wrap {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 60px;
+}
+
+.entry-margin {
+  position: sticky;
+  top: 100px;
+  height: fit-content;
+}
+
+.entry-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-pending);
+  margin-bottom: 16px;
+}
+
+.entry-title-mini {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.entry-title-mini strong {
+  color: var(--color-accent);
+}
+
+.entry h2 {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 1.3;
+  margin-bottom: 32px;
+  font-weight: 500;
+}
+
+.body-copy {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #444;
+}
+
+.body-copy p {
+  margin-bottom: 16px;
+}
+
+.body-copy strong {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+
+.cardrow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin: 40px 0;
+}
+
+.card {
+  padding: 24px;
+  background: var(--color-accent-light);
+  border-radius: 4px;
+}
+
+.card .num {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.card .desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555;
+}
+
+.source-note {
+  font-size: 12px;
+  color: var(--color-pending);
+  font-style: italic;
+  margin-top: 16px;
+}
+
+/* BADGES */
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-transform: capitalize;
+  margin-bottom: 16px;
+}
+
+.badge-done {
+  background: rgba(45, 134, 89, 0.15);
+  color: var(--color-success);
+}
+
+.badge-progress {
+  background: rgba(201, 112, 0, 0.15);
+  color: var(--color-progress);
+}
+
+.badge-not {
+  background: rgba(153, 153, 153, 0.15);
+  color: var(--color-pending);
+}
+
+/* BOARD */
+.board {
+  margin-top: 40px;
+}
+
+.board-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.board-row:last-child {
+  border-bottom: none;
+}
+
+.board-row .title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.board-row .sub {
+  font-size: 14px;
+  color: #666;
+}
+
+/* FOUNDER */
+.founder {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 24px;
+  padding: 32px;
+  background: var(--color-accent-light);
+  border-radius: 4px;
+  margin-top: 32px;
+}
+
+.initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background: var(--color-accent);
+  color: white;
+  border-radius: 4px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* SECTORS */
+.sectors {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin: 40px 0;
+}
+
+.sector {
+  text-align: center;
+  padding: 24px;
+  background: var(--color-accent-light);
+  border-radius: 4px;
+}
+
+.glyph {
+  font-size: 32px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.sector .name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* CONTACT */
+.contact {
+  background: var(--color-fg);
+  color: var(--color-bg);
+  padding: 80px 0;
+}
+
+.contact .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+
+.contact h2 {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 1.3;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.contact-note {
+  font-size: 16px;
+  opacity: 0.8;
+  line-height: 1.7;
+}
+
+.contact-line {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.contact-line:last-child {
+  border-bottom: none;
+}
+
+.contact-line .k {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.6;
+}
+
+.contact-line .v {
+  font-size: 16px;
+}
+
+.contact-line a {
+  color: var(--color-bg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-bg);
+}
+
+.contact-line a:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* FOOTER */
+footer {
+  background: #111;
+  color: #999;
+  padding: 40px 0;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+footer .wrap {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav .wrap {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .navlinks {
+    width: 100%;
+    gap: 16px;
+  }
+
+  .hero .wrap {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .stats .wrap {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .entry .wrap {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .entry-margin {
+    position: static;
+  }
+
+  .entry h2 {
+    font-size: 24px;
+  }
+
+  .cardrow {
+    grid-template-columns: 1fr;
+  }
+
+  .sectors {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact .wrap {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .contact h2 {
+    font-size: 28px;
+  }
+
+  footer .wrap {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .rig {
+    height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .entry h2 {
+    font-size: 20px;
+  }
+
+  .stats .wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .sectors {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -67,7 +740,7 @@
       <div>
         <h2>Industrial surfaces lose the fight against corrosion — constantly.</h2>
         <div class="body-copy">
-          <p>Corrosion and fouling degrade pipes, tanks, hulls and structural steel wherever moisture and industrial chemistry meet metal. The result is unplanned downtime, expensive maintenance cycles, and equipment replaced long before it should be.</p>
+          <p>Corrosion and fouling degrade pipes, tanks, hulls and structural steel wherever moisture and industrial chemistry meet metal. The result is unplanned downtime, expensive maintenance cycles, and environmental harm. The economic burden is enormous — and growing with industrialization.</p>
         </div>
         <div class="cardrow">
           <div class="card">
@@ -94,9 +767,9 @@
       <div>
         <h2>Our hypothesis rests on real, published science — we haven't run our own experiments yet.</h2>
         <div class="body-copy">
-          <p>We're working from SLIPS — <strong>Slippery Liquid-Infused Porous Surfaces</strong> — first developed at Harvard's Wyss Institute in 2011, inspired by the Nepenthes pitcher plant, whose naturally slippery rim lets nothing keep its footing.</p>
-          <p>A porous surface is deliberately pre-filled with a liquid. Once every pore is occupied, water, oil, salt spray or biofilm simply have nowhere to grip — they slide off a continuous liquid film instead of bonding to a solid one.</p>
-          <p><strong>Commercial proof this scales:</strong> LiquiGlide, an MIT spin-off, has taken the same underlying principle to market — from consumer packaging to its CleanTanX™ system for industrial tanks, oil & gas, and paint manufacturing, now serving 30+ paying industrial clients.</p>
+          <p>We're working from SLIPS — <strong>Slippery Liquid-Infused Porous Surfaces</strong> — first developed at Harvard's Wyss Institute in 2011, inspired by the Nepenthes pitcher plant, which uses oil to trap and digest insects with near-frictionless efficiency.</p>
+          <p>A porous surface is deliberately pre-filled with a liquid. Once every pore is occupied, water, oil, salt spray or biofilm simply have nowhere to grip — they slide off a continuous liquid layer instead of adhering to solid.</p>
+          <p><strong>Commercial proof this scales:</strong> LiquiGlide, an MIT spin-off, has taken the same underlying principle to market — from consumer packaging to its CleanTanX™ system for industrial flow assurance.</p>
           <p>What's still ours to prove: whether our own formulation holds up on the substrates and conditions our target industries actually use. That's exactly what Entry 03 is about.</p>
         </div>
       </div>
@@ -113,7 +786,7 @@
       <div>
         <h2>No lab results to show yet — here's exactly what's true today.</h2>
         <div class="body-copy">
-          <p>We'd rather show you the real state of things than a polished version of it. SLIPS Morocco (SARL, Nador) is legally incorporated. Beyond that, we are still at the ideation stage — no coating has been made or tested in a lab yet.</p>
+          <p>We'd rather show you the real state of things than a polished version of it. SLIPS Morocco (SARL, Nador) is legally incorporated. Beyond that, we are still at the ideation stage — reaching out to research partners, testing ideas, and preparing for our first validation experiments.</p>
         </div>
         <div class="board">
           <div class="board-row">
@@ -129,7 +802,7 @@
             <span class="badge badge-progress">outreach sent</span>
           </div>
           <div class="board-row">
-            <div><div class="title">Academic partnership — UM6P (Materials Science, Energy &amp; Nanoengineering)</div><div class="sub">Prof. Jones Alami (CRO) responded, forwarded to their Innovation lead</div></div>
+            <div><div class="title">Academic partnership — UM6P (Materials Science, Energy & Nanoengineering)</div><div class="sub">Prof. Jones Alami (CRO) responded, forwarded to their Innovation team</div></div>
             <span class="badge badge-progress">response received</span>
           </div>
           <div class="board-row">
@@ -153,9 +826,9 @@
         <div class="founder">
           <div class="initial">MB</div>
           <div>
-            <div style="font-family:'Fraunces',serif; font-size:18px; font-weight:600;">Mohamed Baltit — Founder &amp; CEO</div>
+            <div style="font-family:'Fraunces',serif; font-size:18px; font-weight:600;">Mohamed Baltit — Founder & CEO</div>
             <div class="body-copy" style="margin-top:8px;">
-              <p>Background in psychology and intercultural mediation, not materials science by training. Self-taught in SLIPS science through technical videos, conversations with chemist peers, and attending the 4th Chemistry Conference in Rabat.</p>
+              <p>Background in psychology and intercultural mediation, not materials science by training. Self-taught in SLIPS science through technical videos, conversations with chemist peers, and deep-dive literature review.</p>
               <p>Currently the only full-time person on this. Actively looking for a materials science / chemical engineering co-founder or early hire to lead technical validation.</p>
             </div>
           </div>
@@ -180,7 +853,7 @@
           <div class="sector"><div class="glyph">🔩</div><div class="name">MANUFACTURERS</div></div>
         </div>
         <div class="body-copy" style="margin-top:22px;">
-          <p>If the lab work validates our hypothesis, our plan is direct B2B contracts with industrial operators in Morocco, then North Africa, ahead of any wider expansion — no promises beyond what the data supports.</p>
+          <p>If the lab work validates our hypothesis, our plan is direct B2B contracts with industrial operators in Morocco, then North Africa, ahead of any wider expansion — no promises beyond that until we have proof.</p>
         </div>
       </div>
     </div>
@@ -193,7 +866,7 @@
     <div>
       <span class="eyebrow">Entry 06 — Open thread</span>
       <h2>Talk to us before we've<br>polished anything.</h2>
-      <p class="contact-note" style="margin-top:16px;">We're most useful to talk to right now if you run a lab, work in materials science, or manage industrial equipment exposed to corrosion — not once we have a finished pitch.</p>
+      <p class="contact-note" style="margin-top:16px;">We're most useful to talk to right now if you run a lab, work in materials science, or manage industrial equipment exposed to corrosion — or if you're simply curious about the science.</p>
     </div>
     <div>
       <div class="contact-line"><span class="k mono">EMAIL</span><span class="v"><a href="mailto:momobaltit30@gmail.com">momobaltit30@gmail.com</a></span></div>
